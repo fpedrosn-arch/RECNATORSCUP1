@@ -1,0 +1,1852 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>RECNATORS CUP — Fase de Grupos (MD3)</title>
+
+  <!-- PWA (GitHub Pages) -->
+  <!-- Se seu repo chama RECNATORSCUP, deixe assim. Se mudar o nome do repo, ajuste o caminho. -->
+  <link rel="manifest" href="/RECNATORSCUP1/manifest.webmanifest">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <style>
+    :root{
+      --bg:#0b1020;
+      --bg2:#070a12;
+      --line:rgba(255,255,255,.12);
+      --txt:#e8eefc;
+      --muted:#a9b4d0;
+      --good:#22c55e;
+      --bad:#ef4444;
+      --accent:#60a5fa;
+      --accent2:#a78bfa;
+      --shadow: 0 18px 55px rgba(0,0,0,.55);
+      --r:22px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; margin:0; }
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--txt);
+      background: radial-gradient(1200px 700px at 50% 30%, #121a33 0%, var(--bg2) 55%, #05070e 100%);
+    }
+    .wrap{ max-width:1200px; margin:0 auto; padding:14px; }
+
+    header{
+      display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
+      padding:14px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.25));
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      position:sticky; top:10px; z-index:30;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand{ display:flex; gap:12px; align-items:center; min-width: 280px; }
+    .logoCup{
+      width:46px; height:46px; border-radius:16px;
+      background: rgba(255,255,255,.08);
+      border:1px solid var(--line);
+      display:grid; place-items:center;
+      flex:0 0 auto;
+      overflow:hidden;
+    }
+    .logoCup img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .brand h1{ font-size:16px; margin:0; letter-spacing:.4px; font-weight:950; }
+    .brand p{ margin:0; color:var(--muted); font-size:12px; line-height:1.35; font-weight:750; }
+
+    .actions{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+    .btn{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--txt);
+      padding:10px 12px;
+      border-radius:999px;
+      font-weight:950;
+      cursor:pointer;
+      transition: transform .08s ease, border-color .2s ease, background .2s ease;
+    }
+    .btn:active{ transform: scale(.98); }
+    .btn:hover{ border-color: rgba(96,165,250,.35); }
+    .btn.danger{
+      border-color: rgba(239,68,68,.35);
+      background: rgba(239,68,68,.10);
+    }
+    .btn.ghost{
+      border-color: rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+    }
+
+    .tabs{
+      display:flex; gap:8px; flex-wrap:wrap;
+      justify-content:flex-end;
+      width:100%;
+    }
+    .tab{
+      appearance:none; border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--txt);
+      padding:10px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:900;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+    }
+    .tab:active{ transform: scale(.98); }
+    .tab[aria-selected="true"]{
+      background: rgba(96,165,250,.18);
+      border-color: rgba(96,165,250,.35);
+    }
+
+    .grid{ display:grid; grid-template-columns: 1fr; gap:14px; margin-top:14px; }
+
+    .card{
+      border:1px solid var(--line);
+      border-radius:22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.35));
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .cardHead{
+      display:flex; flex-wrap:wrap; gap:10px;
+      align-items:center; justify-content:space-between;
+      padding:14px;
+      border-bottom:1px solid var(--line);
+      background: rgba(0,0,0,.20);
+    }
+    .cardHead h2{ margin:0; font-size:14px; letter-spacing:.4px; font-weight:950; }
+    .hint{ color:var(--muted); font-size:12px; font-weight:800; }
+
+    .section{ padding:14px; }
+
+    .kpis{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap:10px;
+    }
+    .kpi{
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:18px;
+      padding:12px;
+    }
+    .kpi .n{ font-size:22px; font-weight:1000; }
+    .kpi .l{ font-size:12px; font-weight:900; color:var(--muted); }
+
+    .note{
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.45;
+      font-weight:800;
+    }
+
+    /* ====== DIA (accordion) ====== */
+    details.day{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.20);
+      border-radius:22px;
+      overflow:hidden;
+    }
+    details.day > summary{
+      list-style:none;
+      cursor:pointer;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:14px;
+      background: rgba(0,0,0,.18);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      user-select:none;
+    }
+    details.day > summary::-webkit-details-marker{ display:none; }
+    .dayTitle{
+      display:flex; align-items:center; gap:10px; min-width:0;
+      font-weight:1000; letter-spacing:.3px;
+    }
+    .pill{
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      font-weight:1000;
+      white-space:nowrap;
+      color:var(--txt);
+      font-size:12px;
+    }
+    .pill.accent{ border-color: rgba(96,165,250,.35); background: rgba(96,165,250,.12); }
+    .pill.violet{ border-color: rgba(167,139,250,.35); background: rgba(167,139,250,.10); }
+    .dayBody{ padding:14px; display:grid; gap:14px; }
+
+    /* ====== Grupo / Partidas ====== */
+    .groupBlock{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.20);
+      border-radius:22px;
+      overflow:hidden;
+    }
+    .groupHead{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:12px 14px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+    }
+    .groupTitle{ font-weight:1000; letter-spacing:.6px; }
+    .groupMeta{ color:var(--muted); font-size:12px; font-weight:900; }
+    .matches{ padding:12px; display:grid; gap:10px; }
+
+    .match{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.22);
+      border-radius:18px;
+      padding:12px;
+      display:grid;
+      gap:10px;
+    }
+    .matchTop{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:900;
+    }
+    .seriesPill{
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      font-weight:1000;
+      color:var(--txt);
+      white-space:nowrap;
+    }
+
+    .rowTeams{
+      display:grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap:10px;
+      align-items:center;
+    }
+    .side{
+      display:flex; align-items:center; gap:10px;
+      min-width:0;
+      justify-content:flex-start;
+    }
+    .side.right{ justify-content:flex-end; }
+
+    /* sem imagens: badge com letras */
+    .teamBadge{
+      width:60px;
+      height:60px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      font-weight:1000;
+      letter-spacing:.6px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      flex:0 0 auto;
+      font-size:14px;
+    }
+
+    .name{
+      font-weight:1000;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .vs{ font-weight:1000; opacity:.85; padding:6px 10px; }
+
+    .games{
+      display:grid;
+      gap:8px;
+    }
+    .gameRow{
+      display:grid;
+      grid-template-columns: 56px 1fr 22px 1fr;
+      gap:10px;
+      align-items:center;
+    }
+    .glabel{ color:var(--muted); font-size:12px; font-weight:950; }
+
+    .scoreInput{
+      width:100%;
+      padding:10px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--txt);
+      font-weight:1000;
+      font-size:16px;
+      text-align:center;
+      outline:none;
+    }
+    .scoreInput:focus{
+      border-color: rgba(96,165,250,.55);
+      box-shadow: 0 0 0 3px rgba(96,165,250,.20);
+    }
+    .scoreInput:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+      filter:saturate(.7);
+    }
+
+    input[type=number]::-webkit-outer-spin-button,
+    input[type=number]::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+    input[type=number]{ -moz-appearance:textfield; }
+
+    /* ====== Table ====== */
+    .tablesGrid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+    }
+    @media (min-width: 980px){
+      .tablesGrid{ grid-template-columns: 1fr 1fr; }
+    }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.22);
+    }
+    thead th{
+      background: rgba(0,0,0,.35);
+      border-bottom:1px solid var(--line);
+      padding:10px 8px;
+      font-size:12px;
+      text-align:center;
+      color:var(--muted);
+      white-space:nowrap;
+      font-weight:950;
+    }
+    tbody td{
+      padding:10px 8px;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      font-size:13px;
+      text-align:center;
+      vertical-align:middle;
+      font-weight:950;
+    }
+    tbody tr:last-child td{ border-bottom:none; }
+    .tdTeam{
+      text-align:left;
+      display:flex; align-items:center; gap:10px;
+      min-width: 0;
+    }
+    .miniBadge{
+      width:36px; height:36px;
+      border-radius:12px;
+      display:grid; place-items:center;
+      font-weight:1000;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      flex:0 0 auto;
+    }
+    .rankBar{
+      width:10px; border-radius:999px;
+      background: rgba(255,255,255,.10);
+      height: 22px;
+      flex:0 0 auto;
+    }
+    .rowGood .rankBar{ background: rgba(34,197,94,.55); }
+    .rowBad  .rankBar{ background: rgba(239,68,68,.55); }
+    .rowGood{ background: rgba(34,197,94,.06); }
+    .rowBad{ background: rgba(239,68,68,.06); }
+
+    /* ====== Playoffs bracket ====== */
+    .bracket{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+    }
+    @media (min-width: 980px){
+      .bracket{ grid-template-columns: repeat(3, 1fr); }
+    }
+    .round{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      border-radius:22px;
+      overflow:hidden;
+    }
+    .roundHead{
+      padding:12px 14px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.16);
+      font-weight:1000;
+      letter-spacing:.4px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .pair{
+      padding:12px 14px;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .pair:last-child{ border-bottom:none; }
+    .pairLine{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:10px 10px;
+      border-radius:16px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .pairLeft{
+      display:flex; align-items:center; gap:10px; min-width:0;
+      font-weight:950;
+    }
+    .pairName{
+      overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    }
+    .pairScore{
+      display:flex; gap:8px; align-items:center;
+    }
+    .smallInput{
+      width:60px;
+      padding:10px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--txt);
+      font-weight:1000;
+      font-size:16px;
+      text-align:center;
+      outline:none;
+    }
+    .smallInput:focus{
+      border-color: rgba(167,139,250,.55);
+      box-shadow: 0 0 0 3px rgba(167,139,250,.20);
+    }
+
+    /* ====== AI Chat ====== */
+    .chatBox{
+      position:fixed;
+      bottom:18px;
+      right:18px;
+      width:320px;
+      max-width: calc(100vw - 36px);
+      border-radius:22px;
+      background:rgba(0,0,0,.80);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      z-index:50;
+    }
+    .chatHead{
+      padding:12px 12px;
+      background:rgba(255,255,255,.06);
+      font-weight:1000;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .chatHead .mini{
+      color:var(--muted);
+      font-size:12px;
+      font-weight:900;
+    }
+    .chatBody{
+      height:240px;
+      overflow:auto;
+      padding:12px;
+      font-size:13px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .bubble{
+      padding:10px 12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      line-height:1.35;
+      font-weight:800;
+    }
+    .bubble.me{
+      align-self:flex-end;
+      border-color: rgba(96,165,250,.25);
+      background: rgba(96,165,250,.10);
+    }
+    .bubble.bot{
+      align-self:flex-start;
+      border-color: rgba(167,139,250,.25);
+      background: rgba(167,139,250,.08);
+    }
+    .chatInput{
+      display:flex;
+      border-top:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.25);
+    }
+    .chatInput input{
+      flex:1;
+      border:none;
+      padding:12px;
+      background:transparent;
+      color:var(--txt);
+      font-weight:900;
+      outline:none;
+    }
+    .chatInput button{
+      border:none;
+      padding:12px 14px;
+      background: rgba(96,165,250,.9);
+      color:white;
+      cursor:pointer;
+      font-weight:1000;
+    }
+    .chatToggle{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color:var(--txt);
+      padding:8px 10px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:900;
+    }
+
+    @media (max-width: 860px){
+      .kpis{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px){
+      .wrap{ padding:12px; }
+      .rowTeams{ grid-template-columns: 1fr; }
+      .side, .side.right{ justify-content:center; }
+      .vs{ text-align:center; }
+      .gameRow{ grid-template-columns: 54px 1fr 18px 1fr; }
+      .kpis{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logoCup" title="ícone do app">
+          <!-- se você tiver icon.png na raiz do repo, aparece aqui -->
+          <img src="icon.png" alt="Recnators Cup" onerror="this.style.display='none'">
+          <span id="logoFallback">🏆</span>
+        </div>
+        <div>
+          <h1>RECNATORS CUP — Fase de Grupos (MD3)</h1>
+          <p>
+            ✅ MD3 (gols por jogo). Se fechar <b>2–0</b> nos 2 primeiros, <b>J3 bloqueia</b>.<br>
+            ⚠️ 2 melhores de cada grupo avançam aos playoffs.
+          </p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="btnCopyAll">Copiar tudo</button>
+        <button class="btn ghost" id="btnInstall">Instalar (se aparecer)</button>
+        <button class="btn danger" id="btnResetAll">Resetar resultados</button>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Abas">
+        <button class="tab" role="tab" data-view="games" aria-selected="true">Jogos (por dia)</button>
+        <button class="tab" role="tab" data-view="table" aria-selected="false">Tabela</button>
+        <button class="tab" role="tab" data-view="playoffs" aria-selected="false">Playoffs</button>
+        <button class="tab" role="tab" data-view="about" aria-selected="false">Regras</button>
+      </div>
+    </header>
+
+    <main class="grid" id="content"></main>
+  </div>
+
+  <!-- ===== IA do campeonato (offline, baseada em regras/dados do app) ===== -->
+  <div class="chatBox" id="chatBox">
+    <div class="chatHead">
+      <div>
+        🤖 IA Recnators
+        <div class="mini">pergunte: “tabela do grupo A”, “jogos 27/02”, “próximo jogo do TOG”</div>
+      </div>
+      <button class="chatToggle" id="btnChatToggle">Ocultar</button>
+    </div>
+    <div class="chatBody" id="chatBody"></div>
+    <div class="chatInput">
+      <input id="chatMsg" placeholder="Digite sua pergunta..." autocomplete="off" />
+      <button id="chatSend">Enviar</button>
+    </div>
+  </div>
+
+  <script>
+    /* ===============================
+      DADOS — TIMES / GRUPOS / CALENDÁRIO
+    =============================== */
+    const TEAMS = {
+      // Grupo A
+      tog: { name:"TOG" },
+      skyelite: { name:"Sky Elite" },
+      parkclub: { name:"park club" },
+      hawks: { name:"Hawks" },
+
+      // Grupo B
+      fury: { name:"The Fury Foxes" },
+      tropopcorn: { name:"Tropopcorn" },
+      imperial: { name:"Imperial Strikers" },
+      darkskull: { name:"Dark Skull" },
+
+      // Grupo C
+      angels: { name:"angels rl" },
+      vst: { name:"Vst" },
+      trapaceiros: { name:"Trapaceiros FC" },
+      stage7: { name:"Stage7" },
+
+      // Grupo D
+      elementais: { name:"Elementais" },
+      deportivo: { name:"Deportivo WW" },
+      lemon: { name:"Lemon - e sports" },
+      logsevenb: { name:"Logseven B" },
+
+      // Grupo E
+      sapos: { name:"saposGamers" },
+      legends: { name:"The Legends" },
+      alvinegros: { name:"Alvinegros RL" },
+      gladiators: { name:"Gladiators rl" },
+
+      // Grupo F
+      supernova: { name:"SuperNovaRl" },
+      dragon: { name:"Dragon" },
+      nightfall: { name:"Nightfall esports" },
+      nytrix: { name:"Nytrix" },
+
+      // Grupo G
+      forestcrows: { name:"Forest Crows" },
+      prodigio: { name:"Prodígio" },
+      grandseven: { name:"grand seven7" },
+      attacs: { name:"Attacs" },
+
+      // Grupo H
+      sekikana: { name:"Se kikana" },
+      logseven: { name:"logseven" },
+      cyclone: { name:"Cyclone" },
+      hush: { name:"Hush B/Cyclone" },
+    };
+
+    const GROUPS = {
+      A: ["tog","skyelite","parkclub","hawks"],
+      B: ["fury","tropopcorn","imperial","darkskull"],
+      C: ["angels","vst","trapaceiros","stage7"],
+      D: ["elementais","deportivo","lemon","logsevenb"],
+      E: ["sapos","legends","alvinegros","gladiators"],
+      F: ["supernova","dragon","nightfall","nytrix"],
+      G: ["forestcrows","prodigio","grandseven","attacs"],
+      H: ["sekikana","logseven","cyclone","hush"],
+    };
+
+    // Calendário (MD3)
+    const SCHEDULE = [
+      { key:"r1_27", date:"27/02", title:"Rodada 1 — 27 de Fevereiro (Grupos A e B)", groups:{
+        A: [["parkclub","hawks"], ["tog","skyelite"]],
+        B: [["tropopcorn","imperial"], ["darkskull","fury"]],
+      }},
+      { key:"r1_28", date:"28/02", title:"Rodada 1 — 28 de Fevereiro (Grupos C e D)", groups:{
+        C: [["angels","trapaceiros"], ["stage7","vst"]],
+        D: [["elementais","lemon"], ["deportivo","logsevenb"]],
+      }},
+      { key:"r1_01", date:"01/03", title:"Rodada 1 — 1 de Março (Grupos E e F)", groups:{
+        E: [["sapos","alvinegros"], ["gladiators","legends"]],
+        F: [["dragon","nightfall"], ["nytrix","supernova"]],
+      }},
+      { key:"r1_02", date:"02/03", title:"Rodada 1 — 2 de Março (Grupos G e H)", groups:{
+        G: [["attacs","grandseven"], ["forestcrows","prodigio"]],
+        H: [["hush","cyclone"], ["logseven","sekikana"]],
+      }},
+
+      { key:"r2_03", date:"03/03", title:"Rodada 2 — 3 de Março (Grupos A e B)", groups:{
+        A: [["hawks","skyelite"], ["parkclub","tog"]],
+        B: [["imperial","fury"], ["tropopcorn","darkskull"]],
+      }},
+      { key:"r2_04", date:"04/03", title:"Rodada 2 — 4 de Março (Grupos C e D)", groups:{
+        C: [["trapaceiros","vst"], ["angels","stage7"]],
+        D: [["lemon","logsevenb"], ["elementais","deportivo"]],
+      }},
+      { key:"r2_05", date:"05/03", title:"Rodada 2 — 5 de Março (Grupos E e F)", groups:{
+        E: [["alvinegros","legends"], ["sapos","gladiators"]],
+        F: [["nightfall","supernova"], ["dragon","nytrix"]],
+      }},
+      { key:"r2_06", date:"06/03", title:"Rodada 2 — 6 de Março (Grupos G e H)", groups:{
+        G: [["grandseven","prodigio"], ["attacs","forestcrows"]],
+        H: [["cyclone","sekikana"], ["hush","logseven"]],
+      }},
+
+      { key:"r3_07", date:"07/03", title:"Rodada 3 — 7 de Março (Grupos A e B)", groups:{
+        A: [["hawks","tog"], ["skyelite","parkclub"]],
+        B: [["imperial","darkskull"], ["fury","tropopcorn"]],
+      }},
+      { key:"r3_08", date:"08/03", title:"Rodada 3 — 8 de Março (Grupos C e D)", groups:{
+        C: [["trapaceiros","stage7"], ["vst","angels"]],
+        D: [["lemon","deportivo"], ["logsevenb","elementais"]],
+      }},
+      { key:"r3_09", date:"09/03", title:"Rodada 3 — 9 de Março (Grupos E e F)", groups:{
+        E: [["alvinegros","gladiators"], ["legends","sapos"]],
+        F: [["nightfall","nytrix"], ["supernova","dragon"]],
+      }},
+      { key:"r3_10", date:"10/03", title:"Rodada 3 — 10 de Março (Grupos G e H)", groups:{
+        G: [["grandseven","forestcrows"], ["prodigio","attacs"]],
+        H: [["cyclone","logseven"], ["sekikana","hush"]],
+      }},
+    ];
+
+    const GROUP_KEYS = Object.keys(GROUPS);
+
+    /* ===============================
+      STORAGE (não puxa antigo)
+    =============================== */
+    const STORAGE_KEY = "recnators_cup_md3_v2";
+    const VIEW_KEY = "recnators_cup_view_v2";
+    const PLAYOFFS_KEY = "recnators_cup_playoffs_v2";
+
+    function loadJSON(key, fallback){
+      try{
+        const raw = localStorage.getItem(key);
+        if(!raw) return fallback;
+        return JSON.parse(raw);
+      }catch{ return fallback; }
+    }
+    function saveJSON(key, value){
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    // state[matchId] = [{a:"",b:""},{a:"",b:""},{a:"",b:""}]
+    let state = loadJSON(STORAGE_KEY, {});
+    let currentView = loadJSON(VIEW_KEY, "games");
+
+    // playoffsState[pairId] = {a:"",b:""} (placar da série: vitórias) OU MD5: 0..3
+    let playoffsState = loadJSON(PLAYOFFS_KEY, {});
+
+    /* ===============================
+      HELPERS
+    =============================== */
+    const content = document.getElementById("content");
+    const tabs = Array.from(document.querySelectorAll(".tab"));
+
+    function esc(s){
+      return String(s).replace(/[&<>"']/g, (m)=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      }[m]));
+    }
+
+    function badgeText(teamId){
+      const name = (TEAMS[teamId]?.name || teamId).trim();
+      const parts = name.split(/\s+/).filter(Boolean);
+      let out = "";
+      for(const p of parts){
+        const c = p[0];
+        if(c && /[A-Za-z0-9]/.test(c)) out += c.toUpperCase();
+        if(out.length>=3) break;
+      }
+      return out || "RL";
+    }
+
+    function makeMatchId(dayKey, groupKey, aId, bId){
+      return `${dayKey}__${groupKey}__${aId}__vs__${bId}`;
+    }
+
+    function getSeries(matchId){
+      return state[matchId] || [{a:"",b:""},{a:"",b:""},{a:"",b:""}];
+    }
+    function setGame(matchId, gameIndex, aVal, bVal){
+      const s = JSON.parse(JSON.stringify(getSeries(matchId)));
+      s[gameIndex] = {a:aVal, b:bVal};
+      state[matchId] = s;
+      saveJSON(STORAGE_KEY, state);
+    }
+
+    function sanitizeScore(v){
+      if(v === "" || v === null || v === undefined) return "";
+      const n = parseInt(v,10);
+      if(!Number.isFinite(n)) return "";
+      if(n < 0) return "0";
+      if(n > 20) return "20";
+      return String(n);
+    }
+
+    function gameWinner(a,b){
+      if(!Number.isFinite(a) || !Number.isFinite(b)) return null;
+      if(a>b) return "A";
+      if(b>a) return "B";
+      return null;
+    }
+
+    // MD3 por gols; vitória de partida conta 1 vitória na série
+    function seriesInfo(series3){
+      let wA=0, wB=0, gfA=0, gfB=0;
+
+      for(const g of series3){
+        const a = (g.a==="" ? null : parseInt(g.a,10));
+        const b = (g.b==="" ? null : parseInt(g.b,10));
+        if(Number.isFinite(a)) gfA += a;
+        if(Number.isFinite(b)) gfB += b;
+        const win = gameWinner(a,b);
+        if(win==="A") wA++;
+        if(win==="B") wB++;
+      }
+
+      // lock J3 se J1+J2 já fechou 2-0
+      const j1 = series3[0], j2 = series3[1];
+      const a1 = (j1.a===""?null:parseInt(j1.a,10)), b1=(j1.b===""?null:parseInt(j1.b,10));
+      const a2 = (j2.a===""?null:parseInt(j2.a,10)), b2=(j2.b===""?null:parseInt(j2.b,10));
+      let wA2=0, wB2=0;
+      if(gameWinner(a1,b1)==="A") wA2++; else if(gameWinner(a1,b1)==="B") wB2++;
+      if(gameWinner(a2,b2)==="A") wA2++; else if(gameWinner(a2,b2)==="B") wB2++;
+      const lockJ3 = (wA2>=2 || wB2>=2);
+
+      const decided = (wA>=2 || wB>=2);
+      const winner = wA>=2 ? "A" : (wB>=2 ? "B" : null);
+
+      return {wA,wB,decided,winner,lockJ3,gfA,gfB};
+    }
+
+    /* ===============================
+      TABELA POR GRUPO (PTS, SG, GF)
+      Vitória da série = 3 pts
+      Desempate: PTS, SG, GF
+    =============================== */
+    function allMatchesOfGroup(groupKey){
+      const list = [];
+      for(const d of SCHEDULE){
+        const g = d.groups[groupKey];
+        if(!g) continue;
+        for(const [aId,bId] of g){
+          const matchId = makeMatchId(d.key, groupKey, aId, bId);
+          list.push({dayKey:d.key, groupKey, aId, bId, matchId});
+        }
+      }
+      return list;
+    }
+
+    function computeGroupTable(groupKey){
+      const teams = GROUPS[groupKey];
+      const st = {};
+      for(const t of teams) st[t] = {pts:0,v:0,d:0,gf:0,ga:0,sg:0};
+
+      const matches = allMatchesOfGroup(groupKey);
+      for(const m of matches){
+        const info = seriesInfo(getSeries(m.matchId));
+
+        st[m.aId].gf += info.gfA; st[m.aId].ga += info.gfB;
+        st[m.bId].gf += info.gfB; st[m.bId].ga += info.gfA;
+
+        if(info.decided){
+          if(info.winner==="A"){
+            st[m.aId].pts += 3; st[m.aId].v += 1; st[m.bId].d += 1;
+          }else if(info.winner==="B"){
+            st[m.bId].pts += 3; st[m.bId].v += 1; st[m.aId].d += 1;
+          }
+        }
+      }
+
+      for(const t of teams) st[t].sg = st[t].gf - st[t].ga;
+
+      const rows = teams.map(t=>({teamId:t, ...st[t]}));
+      rows.sort((A,B)=>{
+        if(B.pts !== A.pts) return B.pts - A.pts;
+        if(B.sg  !== A.sg ) return B.sg  - A.sg;
+        if(B.gf  !== A.gf ) return B.gf  - A.gf;
+        return (TEAMS[A.teamId].name).localeCompare(TEAMS[B.teamId].name, "pt-BR");
+      });
+      return rows;
+    }
+
+    function computeAllTables(){
+      const map = {};
+      for(const g of GROUP_KEYS){
+        map[g] = computeGroupTable(g);
+      }
+      return map;
+    }
+
+    function allGroupMatchesCount(){
+      // total esperado = 8 grupos * 6 séries = 48
+      return GROUP_KEYS.length * 6;
+    }
+
+    function countDecidedSeries(){
+      let decided = 0;
+      for(const d of SCHEDULE){
+        for(const gKey of Object.keys(d.groups)){
+          for(const [a,b] of d.groups[gKey]){
+            const id = makeMatchId(d.key, gKey, a, b);
+            if(seriesInfo(getSeries(id)).decided) decided++;
+          }
+        }
+      }
+      return decided;
+    }
+
+    /* ===============================
+      AUTO-AVANÇO (ir pro próximo input)
+    =============================== */
+    function focusNextInput(currentEl){
+      const all = Array.from(document.querySelectorAll("input.scoreInput:not([disabled])"));
+      const idx = all.indexOf(currentEl);
+      if(idx >= 0 && idx < all.length - 1){
+        all[idx + 1].focus();
+        if(typeof all[idx + 1].select === "function") all[idx + 1].select();
+      }
+    }
+
+    /* ===============================
+      UI: Match Card
+    =============================== */
+    function buildMatchCard(dayKey, groupKey, aId, bId, idx){
+      const matchId = makeMatchId(dayKey, groupKey, aId, bId);
+      const series = getSeries(matchId);
+      const info = seriesInfo(series);
+
+      const wrap = document.createElement("div");
+      wrap.className = "match";
+
+      const top = document.createElement("div");
+      top.className = "matchTop";
+      const left = document.createElement("div");
+      left.textContent = `Confronto ${idx+1}`;
+      const pill = document.createElement("div");
+      pill.className = "seriesPill";
+      pill.id = `pill_${matchId}`;
+      pill.textContent = `Série: ${info.wA}–${info.wB}`;
+      top.appendChild(left);
+      top.appendChild(pill);
+
+      const rowTeams = document.createElement("div");
+      rowTeams.className = "rowTeams";
+
+      const sideA = document.createElement("div");
+      sideA.className = "side";
+      const bA = document.createElement("div");
+      bA.className = "teamBadge";
+      bA.textContent = badgeText(aId);
+      const nA = document.createElement("div");
+      nA.className = "name";
+      nA.title = TEAMS[aId].name;
+      nA.textContent = TEAMS[aId].name;
+      sideA.appendChild(bA);
+      sideA.appendChild(nA);
+
+      const vs = document.createElement("div");
+      vs.className = "vs";
+      vs.textContent = "x";
+
+      const sideB = document.createElement("div");
+      sideB.className = "side right";
+      const nB = document.createElement("div");
+      nB.className = "name";
+      nB.title = TEAMS[bId].name;
+      nB.textContent = TEAMS[bId].name;
+      const bB = document.createElement("div");
+      bB.className = "teamBadge";
+      bB.textContent = badgeText(bId);
+      sideB.appendChild(nB);
+      sideB.appendChild(bB);
+
+      rowTeams.appendChild(sideA);
+      rowTeams.appendChild(vs);
+      rowTeams.appendChild(sideB);
+
+      const games = document.createElement("div");
+      games.className = "games";
+
+      const note = document.createElement("div");
+      note.className = "note";
+      note.id = `note_${matchId}`;
+      note.innerHTML = info.lockJ3
+        ? "✅ <b>J3 bloqueado</b> (já deu 2–0 nos dois primeiros jogos)."
+        : "Digite os gols do J1/J2/J3. A tabela atualiza sozinha.";
+
+      function applyLock(inf){
+        const a3 = wrap.querySelector(`#in_${matchId}_2_a`);
+        const b3 = wrap.querySelector(`#in_${matchId}_2_b`);
+        if(!a3 || !b3) return;
+
+        if(inf.lockJ3){
+          a3.value = ""; b3.value = "";
+          a3.disabled = true; b3.disabled = true;
+          setGame(matchId, 2, "", "");
+        }else{
+          a3.disabled = false; b3.disabled = false;
+        }
+      }
+
+      function updatePillAndNote(inf){
+        pill.textContent = `Série: ${inf.wA}–${inf.wB}`;
+        note.innerHTML = inf.lockJ3
+          ? "✅ <b>J3 bloqueado</b> (já deu 2–0 nos dois primeiros jogos)."
+          : "Digite os gols do J1/J2/J3. A tabela atualiza sozinha.";
+      }
+
+      for(let i=0;i<3;i++){
+        const row = document.createElement("div");
+        row.className = "gameRow";
+
+        const gl = document.createElement("div");
+        gl.className = "glabel";
+        gl.textContent = `J${i+1}`;
+
+        const inA = document.createElement("input");
+        inA.className = "scoreInput";
+        inA.type = "number";
+        inA.min = "0";
+        inA.max = "20";
+        inA.inputMode = "numeric";
+        inA.pattern = "[0-9]*";
+        inA.placeholder = "—";
+        inA.id = `in_${matchId}_${i}_a`;
+        inA.value = (series[i]?.a ?? "");
+
+        const mid = document.createElement("div");
+        mid.style.textAlign = "center";
+        mid.style.fontWeight = "1000";
+        mid.style.opacity = ".85";
+        mid.textContent = "x";
+
+        const inB = document.createElement("input");
+        inB.className = "scoreInput";
+        inB.type = "number";
+        inB.min = "0";
+        inB.max = "20";
+        inB.inputMode = "numeric";
+        inB.pattern = "[0-9]*";
+        inB.placeholder = "—";
+        inB.id = `in_${matchId}_${i}_b`;
+        inB.value = (series[i]?.b ?? "");
+
+        const onInput = (ev)=>{
+          inA.value = sanitizeScore(inA.value);
+          inB.value = sanitizeScore(inB.value);
+
+          setGame(matchId, i, inA.value, inB.value);
+
+          const inf2 = seriesInfo(getSeries(matchId));
+          applyLock(inf2);
+          updatePillAndNote(inf2);
+
+          // atualiza KPIs / tabelas / playoffs instantâneo
+          render(false);
+
+          // auto-avança
+          if(ev && ev.target && ev.target.value !== ""){
+            focusNextInput(ev.target);
+          }
+        };
+
+        inA.addEventListener("input", onInput);
+        inB.addEventListener("input", onInput);
+
+        row.appendChild(gl);
+        row.appendChild(inA);
+        row.appendChild(mid);
+        row.appendChild(inB);
+        games.appendChild(row);
+      }
+
+      wrap.appendChild(top);
+      wrap.appendChild(rowTeams);
+      wrap.appendChild(games);
+      wrap.appendChild(note);
+
+      applyLock(info);
+      return wrap;
+    }
+
+    /* ===============================
+      VIEWS: Jogos (tudo na mesma aba, separados por dia)
+    =============================== */
+    function buildGamesView(){
+      content.innerHTML = "";
+
+      const decided = countDecidedSeries();
+      const total = allGroupMatchesCount();
+      const percent = Math.round((decided / total) * 100);
+
+      const tables = computeAllTables();
+      let goals = 0;
+      for(const d of SCHEDULE){
+        for(const gKey of Object.keys(d.groups)){
+          for(const [a,b] of d.groups[gKey]){
+            const id = makeMatchId(d.key, gKey, a, b);
+            const info = seriesInfo(getSeries(id));
+            goals += info.gfA + info.gfB;
+          }
+        }
+      }
+
+      const kpi = document.createElement("section");
+      kpi.className = "card";
+      kpi.innerHTML = `
+        <div class="cardHead">
+          <h2>📌 Painel — Recnators Cup</h2>
+          <span class="hint">Tudo atualiza automaticamente</span>
+        </div>
+        <div class="section">
+          <div class="kpis">
+            <div class="kpi"><div class="n">${decided}/${total}</div><div class="l">Séries decididas</div></div>
+            <div class="kpi"><div class="n">${percent}%</div><div class="l">Progresso da fase</div></div>
+            <div class="kpi"><div class="n">${goals}</div><div class="l">Gols digitados</div></div>
+            <div class="kpi"><div class="n">${computeQualifiedTeams(tables).length}</div><div class="l">Classificados no momento</div></div>
+          </div>
+          <div class="note" style="margin-top:10px">
+            Dica: se os 2 primeiros jogos fecharem <b>2–0</b>, o <b>J3 bloqueia</b> sozinho.
+          </div>
+        </div>
+      `;
+      content.appendChild(kpi);
+
+      // lista de dias (accordion)
+      for(const d of SCHEDULE){
+        const det = document.createElement("details");
+        det.className = "day";
+        det.open = false;
+
+        const sum = document.createElement("summary");
+        const title = document.createElement("div");
+        title.className = "dayTitle";
+        title.innerHTML = `📅 ${esc(d.date)} <span style="color:var(--muted); font-weight:900">•</span> ${esc(d.title)}`;
+        const p1 = document.createElement("span");
+        p1.className = "pill accent";
+        p1.textContent = "MD3";
+        const p2 = document.createElement("span");
+        p2.className = "pill violet";
+        const k = dayProgress(d);
+        p2.textContent = `${k.decided}/${k.total} decididas`;
+        sum.appendChild(title);
+        const right = document.createElement("div");
+        right.style.display = "flex";
+        right.style.gap = "8px";
+        right.style.alignItems = "center";
+        right.appendChild(p1);
+        right.appendChild(p2);
+        sum.appendChild(right);
+
+        const body = document.createElement("div");
+        body.className = "dayBody";
+
+        // grupos do dia
+        for(const gKey of Object.keys(d.groups)){
+          const block = document.createElement("div");
+          block.className = "groupBlock";
+
+          const head = document.createElement("div");
+          head.className = "groupHead";
+          const gt = document.createElement("div");
+          gt.className = "groupTitle";
+          gt.textContent = `🏆 Grupo ${gKey}`;
+          const gm = document.createElement("div");
+          gm.className = "groupMeta";
+          gm.textContent = "Vitória da série = 3 pts";
+          head.appendChild(gt);
+          head.appendChild(gm);
+
+          const matches = document.createElement("div");
+          matches.className = "matches";
+          d.groups[gKey].forEach((pair, idx)=>{
+            matches.appendChild(buildMatchCard(d.key, gKey, pair[0], pair[1], idx));
+          });
+
+          block.appendChild(head);
+          block.appendChild(matches);
+          body.appendChild(block);
+        }
+
+        det.appendChild(sum);
+        det.appendChild(body);
+        content.appendChild(det);
+      }
+    }
+
+    function dayProgress(dayObj){
+      let decided = 0;
+      let total = 0;
+      for(const gKey of Object.keys(dayObj.groups)){
+        for(const [a,b] of dayObj.groups[gKey]){
+          total++;
+          const id = makeMatchId(dayObj.key, gKey, a, b);
+          if(seriesInfo(getSeries(id)).decided) decided++;
+        }
+      }
+      return {decided, total};
+    }
+
+    /* ===============================
+      VIEW: Tabela (separada por grupos)
+    =============================== */
+    function buildTableView(){
+      content.innerHTML = "";
+
+      const head = document.createElement("section");
+      head.className = "card";
+      head.innerHTML = `
+        <div class="cardHead">
+          <h2>📊 Tabela — Separada por Grupos</h2>
+          <span class="hint">Desempate: PTS, SG, GF</span>
+        </div>
+        <div class="section">
+          <div class="note">
+            ✅ Esta aba junta TODOS os resultados e calcula a classificação de cada grupo.
+          </div>
+        </div>
+      `;
+      content.appendChild(head);
+
+      const grid = document.createElement("div");
+      grid.className = "tablesGrid";
+      content.appendChild(grid);
+
+      for(const gKey of GROUP_KEYS){
+        const card = document.createElement("section");
+        card.className = "card";
+
+        const ch = document.createElement("div");
+        ch.className = "cardHead";
+        ch.innerHTML = `<h2>🏆 Grupo ${esc(gKey)}</h2><span class="hint">Top 2 avançam</span>`;
+        card.appendChild(ch);
+
+        const sec = document.createElement("div");
+        sec.className = "section";
+        const wrap = document.createElement("div");
+        wrap.style.overflow = "auto";
+
+        const table = document.createElement("table");
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th style="width:38px"></th>
+              <th style="width:44px">#</th>
+              <th>Time</th>
+              <th>PTS</th><th>V</th><th>D</th>
+              <th>GF</th><th>GA</th><th>SG</th>
+            </tr>
+          </thead>
+          <tbody id="tb_${gKey}"></tbody>
+        `;
+        wrap.appendChild(table);
+        sec.appendChild(wrap);
+        card.appendChild(sec);
+
+        grid.appendChild(card);
+
+        renderGroupTableInto(gKey, document.getElementById(`tb_${gKey}`));
+      }
+    }
+
+    function renderGroupTableInto(groupKey, tbodyEl){
+      const rows = computeGroupTable(groupKey);
+      tbodyEl.innerHTML = "";
+
+      rows.forEach((r, idx)=>{
+        const rank = idx + 1;
+        const tr = document.createElement("tr");
+        if(rank<=2) tr.classList.add("rowGood");
+        if(rank>=3) tr.classList.add("rowBad");
+
+        const tdBar = document.createElement("td");
+        tdBar.style.width = "38px";
+        const bar = document.createElement("div");
+        bar.className = "rankBar";
+        tdBar.appendChild(bar);
+
+        const tdRank = document.createElement("td");
+        tdRank.style.width = "44px";
+        tdRank.textContent = String(rank);
+
+        const tdTeam = document.createElement("td");
+        const teamWrap = document.createElement("div");
+        teamWrap.className = "tdTeam";
+        const mb = document.createElement("div");
+        mb.className = "miniBadge";
+        mb.textContent = badgeText(r.teamId);
+        const nm = document.createElement("span");
+        nm.style.fontWeight = "1000";
+        nm.textContent = TEAMS[r.teamId].name;
+        teamWrap.appendChild(mb);
+        teamWrap.appendChild(nm);
+        tdTeam.appendChild(teamWrap);
+
+        const tdPts = document.createElement("td"); tdPts.textContent = r.pts;
+        const tdV = document.createElement("td"); tdV.textContent = r.v;
+        const tdD = document.createElement("td"); tdD.textContent = r.d;
+        const tdGF = document.createElement("td"); tdGF.textContent = r.gf;
+        const tdGA = document.createElement("td"); tdGA.textContent = r.ga;
+        const tdSG = document.createElement("td"); tdSG.textContent = r.sg;
+
+        tr.appendChild(tdBar);
+        tr.appendChild(tdRank);
+        tr.appendChild(tdTeam);
+        tr.appendChild(tdPts);
+        tr.appendChild(tdV);
+        tr.appendChild(tdD);
+        tr.appendChild(tdGF);
+        tr.appendChild(tdGA);
+        tr.appendChild(tdSG);
+
+        tbodyEl.appendChild(tr);
+      });
+    }
+
+    /* ===============================
+      VIEW: Playoffs (auto a partir da tabela)
+      - 16 times: top2 de cada grupo
+      - Oitavas MD3 (vitórias na série)
+      - Quartas MD3
+      - Semi MD5 (até 3)
+      - Final MD5 (até 3)
+    =============================== */
+    function computeQualifiedTeams(tablesMap){
+      // retorna lista de 16: A1,A2,B1,B2,... em ordem fixa
+      const out = [];
+      for(const gKey of GROUP_KEYS){
+        const rows = tablesMap[gKey] || computeGroupTable(gKey);
+        const t1 = rows[0]?.teamId;
+        const t2 = rows[1]?.teamId;
+        if(t1) out.push({group:gKey, pos:1, teamId:t1});
+        if(t2) out.push({group:gKey, pos:2, teamId:t2});
+      }
+      return out;
+    }
+
+    function buildPlayoffsView(){
+      content.innerHTML = "";
+
+      const tables = computeAllTables();
+      const qual = computeQualifiedTeams(tables);
+
+      const head = document.createElement("section");
+      head.className = "card";
+      head.innerHTML = `
+        <div class="cardHead">
+          <h2>🏆 Playoffs — Chaveamento</h2>
+          <span class="hint">Oitavas/Quartas MD3 • Semi/Final MD5</span>
+        </div>
+        <div class="section">
+          <div class="note">
+            ⚙️ O chaveamento é gerado automaticamente pelo <b>top 2</b> de cada grupo (pela tabela).<br>
+            Preencha os resultados da fase de grupos para o chaveamento ficar correto.
+          </div>
+        </div>
+      `;
+      content.appendChild(head);
+
+      const bracket = document.createElement("div");
+      bracket.className = "bracket";
+      content.appendChild(bracket);
+
+      // Seed padrão (bem “torneio real”):
+      // Oitavas: A1 x H2, B1 x G2, C1 x F2, D1 x E2, E1 x D2, F1 x C2, G1 x B2, H1 x A2
+      const seed = (g, pos) => qual.find(q=>q.group===g && q.pos===pos)?.teamId || null;
+
+      const R16 = [
+        {id:"r16_1", a: seed("A",1), b: seed("H",2), label:"A1 x H2"},
+        {id:"r16_2", a: seed("B",1), b: seed("G",2), label:"B1 x G2"},
+        {id:"r16_3", a: seed("C",1), b: seed("F",2), label:"C1 x F2"},
+        {id:"r16_4", a: seed("D",1), b: seed("E",2), label:"D1 x E2"},
+        {id:"r16_5", a: seed("E",1), b: seed("D",2), label:"E1 x D2"},
+        {id:"r16_6", a: seed("F",1), b: seed("C",2), label:"F1 x C2"},
+        {id:"r16_7", a: seed("G",1), b: seed("B",2), label:"G1 x B2"},
+        {id:"r16_8", a: seed("H",1), b: seed("A",2), label:"H1 x A2"},
+      ];
+
+      const winnersR16 = R16.map(p=>pairWinner(p.id, 2)); // MD3 -> precisa 2 vitórias
+      const QF = [
+        {id:"qf_1", a: winnersR16[0], b: winnersR16[1], label:"Vencedor 1 x Vencedor 2"},
+        {id:"qf_2", a: winnersR16[2], b: winnersR16[3], label:"Vencedor 3 x Vencedor 4"},
+        {id:"qf_3", a: winnersR16[4], b: winnersR16[5], label:"Vencedor 5 x Vencedor 6"},
+        {id:"qf_4", a: winnersR16[6], b: winnersR16[7], label:"Vencedor 7 x Vencedor 8"},
+      ];
+
+      const winnersQF = QF.map(p=>pairWinner(p.id, 2)); // MD3
+      const SF = [
+        {id:"sf_1", a: winnersQF[0], b: winnersQF[1], label:"Semifinal 1 (MD5)"},
+        {id:"sf_2", a: winnersQF[2], b: winnersQF[3], label:"Semifinal 2 (MD5)"},
+      ];
+
+      const winnersSF = SF.map(p=>pairWinner(p.id, 3)); // MD5 -> precisa 3 vitórias
+      const F = [
+        {id:"f_1", a: winnersSF[0], b: winnersSF[1], label:"Final (MD5)"},
+      ];
+
+      bracket.appendChild(renderRound("Oitavas (16) — MD3", R16, 2));
+      bracket.appendChild(renderRound("Quartas (8) — MD3", QF, 2));
+      bracket.appendChild(renderRound("Semifinais (4) — MD5", SF, 3));
+      bracket.appendChild(renderRound("Final (2) — MD5", F, 3));
+
+      const foot = document.createElement("section");
+      foot.className = "card";
+      foot.innerHTML = `
+        <div class="cardHead">
+          <h2>📌 Como preencher</h2>
+          <span class="hint">Playoffs por vitórias (não por gols)</span>
+        </div>
+        <div class="section">
+          <div class="note">
+            Nos Playoffs, digite o número de <b>vitórias na série</b>:<br>
+            • MD3: até <b>2</b> • MD5: até <b>3</b><br>
+            O vencedor avança automaticamente para a próxima fase.
+          </div>
+        </div>
+      `;
+      content.appendChild(foot);
+    }
+
+    function pairWinner(pairId, need){
+      const r = playoffsState[pairId];
+      if(!r) return null;
+      const a = parseInt(r.a,10);
+      const b = parseInt(r.b,10);
+      if(Number.isFinite(a) && a >= need) return r.teamA || null;
+      if(Number.isFinite(b) && b >= need) return r.teamB || null;
+      return null;
+    }
+
+    function renderRound(title, pairs, needWins){
+      const round = document.createElement("div");
+      round.className = "round";
+
+      const head = document.createElement("div");
+      head.className = "roundHead";
+      head.innerHTML = `<span>${esc(title)}</span><span class="pill violet">até ${needWins}</span>`;
+      round.appendChild(head);
+
+      pairs.forEach((p, idx)=>{
+        const pair = document.createElement("div");
+        pair.className = "pair";
+
+        const aId = p.a;
+        const bId = p.b;
+
+        const teamAName = aId ? TEAMS[aId]?.name || aId : "—";
+        const teamBName = bId ? TEAMS[bId]?.name || bId : "—";
+
+        // garante que o state do par guarde quem são os times (pra avançar)
+        if(!playoffsState[p.id]) playoffsState[p.id] = {a:"", b:"", teamA:aId, teamB:bId};
+        playoffsState[p.id].teamA = aId;
+        playoffsState[p.id].teamB = bId;
+        saveJSON(PLAYOFFS_KEY, playoffsState);
+
+        const line = (side, name, tid, inputId) => {
+          const row = document.createElement("div");
+          row.className = "pairLine";
+
+          const left = document.createElement("div");
+          left.className = "pairLeft";
+          const mb = document.createElement("div");
+          mb.className = "miniBadge";
+          mb.textContent = tid ? badgeText(tid) : "—";
+          const nm = document.createElement("div");
+          nm.className = "pairName";
+          nm.textContent = name;
+          left.appendChild(mb);
+          left.appendChild(nm);
+
+          const score = document.createElement("div");
+          score.className = "pairScore";
+          const inp = document.createElement("input");
+          inp.className = "smallInput";
+          inp.type = "number";
+          inp.min = "0";
+          inp.max = String(needWins);
+          inp.inputMode = "numeric";
+          inp.placeholder = "0";
+          inp.id = inputId;
+          inp.value = (playoffsState[p.id]?.[side] ?? "");
+          inp.disabled = !tid; // sem time ainda
+          inp.addEventListener("input", ()=>{
+            inp.value = sanitizePlayoff(inp.value, needWins);
+            playoffsState[p.id][side] = inp.value;
+            saveJSON(PLAYOFFS_KEY, playoffsState);
+            render(false); // recalcula avanço
+          });
+          score.appendChild(inp);
+
+          row.appendChild(left);
+          row.appendChild(score);
+          return row;
+        };
+
+        const idA = `${p.id}_a`;
+        const idB = `${p.id}_b`;
+
+        pair.appendChild(line("a", teamAName, aId, idA));
+        pair.appendChild(line("b", teamBName, bId, idB));
+
+        const note = document.createElement("div");
+        note.className = "note";
+        note.style.marginTop = "6px";
+        note.innerHTML = `<b>${esc(p.label || `Par ${idx+1}`)}</b> • vencedor avança automaticamente.`;
+        pair.appendChild(note);
+
+        round.appendChild(pair);
+      });
+
+      return round;
+    }
+
+    function sanitizePlayoff(v, max){
+      if(v === "" || v === null || v === undefined) return "";
+      const n = parseInt(v,10);
+      if(!Number.isFinite(n)) return "";
+      if(n < 0) return "0";
+      if(n > max) return String(max);
+      return String(n);
+    }
+
+    /* ===============================
+      VIEW: Regras
+    =============================== */
+    function buildAboutView(){
+      content.innerHTML = `
+        <section class="card">
+          <div class="cardHead">
+            <h2>📜 Regras — Recnators Cup</h2>
+            <span class="hint">MD3 na fase de grupos</span>
+          </div>
+          <div class="section">
+            <div class="note" style="font-size:13px; color: rgba(232,238,252,.92); font-weight:850">
+              <b>Fase de Grupos</b><br>
+              • Todos os confrontos são <b>MD3</b> (melhor de 3).<br>
+              • Aqui você digita <b>gols</b> em J1/J2/J3.<br>
+              • Se os 2 primeiros jogos fecharem <b>2–0</b>, o <b>J3 bloqueia</b> automaticamente.<br><br>
+              <b>Pontuação</b><br>
+              • Vitória da série = <b>3 pontos</b><br>
+              • Derrota = <b>0</b><br>
+              • Desempate: <b>Pontos</b> → <b>Saldo de gols</b> → <b>Gols marcados</b><br><br>
+              <b>Playoffs</b><br>
+              • Avançam: <b>Top 2 de cada grupo</b> (16 times).<br>
+              • Oitavas e Quartas: <b>MD3</b> (por vitórias).<br>
+              • Semifinal e Final: <b>MD5</b> (por vitórias).<br><br>
+              <b>Resultado</b><br>
+              • Recomendado: enviar print do placar no grupo do campeonato.
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* ===============================
+      Copy
+    =============================== */
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        alert("Copiado!");
+      }catch{
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        alert("Copiado!");
+      }
+    }
+
+    function buildCopyAll(){
+      const tables = computeAllTables();
+      let out = "🏆 RECNATORS CUP — RESUMO\n\n";
+
+      out += "📅 CALENDÁRIO (fase de grupos)\n";
+      for(const d of SCHEDULE){
+        out += `\n• ${d.date} — ${d.title}\n`;
+        for(const gKey of Object.keys(d.groups)){
+          out += `  🏆 Grupo ${gKey}\n`;
+          for(const [a,b] of d.groups[gKey]){
+            const id = makeMatchId(d.key, gKey, a, b);
+            const inf = seriesInfo(getSeries(id));
+            out += `   - ${TEAMS[a].name} x ${TEAMS[b].name}  (série ${inf.wA}-${inf.wB})\n`;
+          }
+        }
+      }
+
+      out += "\n\n📊 TABELAS\n";
+      for(const gKey of GROUP_KEYS){
+        out += `\n🏆 Grupo ${gKey}\n`;
+        tables[gKey].forEach((r,i)=>{
+          out += `${i+1}. ${TEAMS[r.teamId].name} — ${r.pts} pts (SG ${r.sg}, GF ${r.gf})\n`;
+        });
+      }
+
+      out += "\n\n🏁 PLAYOFFS\n";
+      out += "• Avançam: Top 2 de cada grupo\n";
+      out += "• Oitavas/Quartas MD3 | Semi/Final MD5\n";
+
+      return out.trim();
+    }
+
+    /* ===============================
+      TABS + RENDER
+    =============================== */
+    function setActiveTab(view){
+      currentView = view;
+      saveJSON(VIEW_KEY, view);
+      tabs.forEach(t=>{
+        const active = t.dataset.view === view;
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    }
+
+    function render(keepScroll=true){
+      // mantém o scroll do chat/aba (opcional)
+      const saved = keepScroll ? window.scrollY : null;
+
+      if(currentView === "games") buildGamesView();
+      else if(currentView === "table") buildTableView();
+      else if(currentView === "playoffs") buildPlayoffsView();
+      else buildAboutView();
+
+      if(saved !== null){
+        window.scrollTo({top:saved, behavior:"auto"});
+      }
+
+      // corrige fallback do logo (se icon.png existir, esconde o emoji)
+      const img = document.querySelector(".logoCup img");
+      const fb = document.getElementById("logoFallback");
+      if(img && fb){
+        if(img.style.display === "none") fb.style.display = "block";
+        else fb.style.display = "none";
+      }
+    }
+
+    tabs.forEach(t=>{
+      t.addEventListener("click", ()=>{
+        setActiveTab(t.dataset.view);
+        render(false);
+      });
+    });
+
+    document.getElementById("btnResetAll").addEventListener("click", ()=>{
+      if(confirm("Resetar todos os resultados da Recnators Cup?")){
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(PLAYOFFS_KEY);
+        state = {};
+        playoffsState = {};
+        render(false);
+      }
+    });
+
+    document.getElementById("btnCopyAll").addEventListener("click", ()=>{
+      copyText(buildCopyAll());
+    });
+
+    /* ===============================
+      PWA: Botão instalar (quando disponível)
+    =============================== */
+    let deferredPrompt = null;
+    const btnInstall = document.getElementById("btnInstall");
+
+    window.addEventListener("beforeinstallprompt", (e)=>{
+      e.preventDefault();
+      deferredPrompt = e;
+      btnInstall.style.display = "inline-flex";
+    });
+
+    btnInstall.addEventListener("click", async ()=>{
+      if(!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      btnInstall.style.display = "none";
+    });
+
+    // Service Worker (se você criar sw.js na raiz do repo, funciona)
+    if("serviceWorker" in navigator){
+      navigator.serviceWorker.register("/RECNATORSCUP/sw.js").catch(()=>{});
+    }
+
+    /* ===============================
+      IA OFFLINE (responde com base nos dados do site)
+    =============================== */
+    const chatBody = document.getElementById("chatBody");
+    const chatMsg = document.getElementById("chatMsg");
+    const chatSend = document.getElementById("chatSend");
+    const btnChatToggle = document.getElementById("btnChatToggle");
+    const chatBox = document.getElementById("chatBox");
+    let chatHidden = false;
+
+    function pushBubble(text, who){
+      const b = document.createElement("div");
+      b.className = `bubble ${who}`;
+      b.innerHTML = text;
+      chatBody.appendChild(b);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function normalize(s){
+      return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function findTeamIdByName(q){
+      const nq = normalize(q);
+      let best = null;
+      for(const [id, obj] of Object.entries(TEAMS)){
+        const n = normalize(obj.name);
+        if(n === nq) return id;
+        if(n.includes(nq) || nq.includes(n)) best = id;
+      }
+      return best;
+    }
+
+    function scheduleForDate(dateStr){
+      const d = SCHEDULE.find(x=>x.date === dateStr);
+      if(!d) return null;
+      return d;
+    }
+
+    function tableTextForGroup(gKey){
+      const rows = computeGroupTable(gKey);
+      let out = `<b>📊 Tabela do Grupo ${esc(gKey)}</b><br>`;
+      rows.forEach((r,i)=>{
+        out += `${i+1}. ${esc(TEAMS[r.teamId].name)} — <b>${r.pts} pts</b> (SG ${r.sg}, GF ${r.gf})<br>`;
+      });
+      return out;
+    }
+
+    function nextMatchesForTeam(teamId){
+      // procura matchs ainda não decididos
+      const res = [];
+      for(const d of SCHEDULE){
+        for(const gKey of Object.keys(d.groups)){
+          for(const [a,b] of d.groups[gKey]){
+            if(a !== teamId && b !== teamId) continue;
+            const id = makeMatchId(d.key, gKey, a, b);
+            const inf = seriesInfo(getSeries(id));
+            if(!inf.decided){
+              res.push({date:d.date, gKey, a, b});
+            }
+          }
+        }
+      }
+      return res;
+    }
+
+    function aiAnswer(qRaw){
+      const q = normalize(qRaw);
+
+      if(q.includes("regras") || q.includes("regra") || q.includes("md3") || q.includes("md5")){
+        return `
+          <b>📜 Regras rápidas</b><br>
+          • Fase de grupos: <b>MD3</b> (gols por jogo).<br>
+          • 2–0 nos 2 primeiros → <b>J3 bloqueia</b>.<br>
+          • Vitória da série = <b>3 pts</b> (derrota 0).<br>
+          • Desempate: <b>PTS</b> → <b>SG</b> → <b>GF</b>.<br>
+          • Playoffs: top 2 de cada grupo. Oitavas/Quartas MD3, Semi/Final MD5 (por vitórias).
+        `;
+      }
+
+      // "tabela do grupo a"
+      const mGroup = q.match(/grupo\s*([a-h])/);
+      if(q.includes("tabela") && mGroup){
+        const g = mGroup[1].toUpperCase();
+        if(GROUPS[g]) return tableTextForGroup(g);
+        return "Não achei esse grupo.";
+      }
+
+      // "jogos 27/02"
+      const mDate = q.match(/(\d{2}\/\d{2})/);
+      if(q.includes("jogo") || q.includes("jogos") || q.includes("rodada") || q.includes("dia")){
+        if(mDate){
+          const d = scheduleForDate(mDate[1]);
+          if(!d) return `Não achei jogos para ${esc(mDate[1])}.`;
+          let out = `<b>📅 Jogos ${esc(d.date)}</b><br><span style="color:rgba(232,238,252,.9)">${esc(d.title)}</span><br><br>`;
+          for(const gKey of Object.keys(d.groups)){
+            out += `<b>🏆 Grupo ${esc(gKey)}</b><br>`;
+            for(const [a,b] of d.groups[gKey]){
+              out += `• ${esc(TEAMS[a].name)} x ${esc(TEAMS[b].name)}<br>`;
+            }
+            out += "<br>";
+          }
+          return out;
+        }
+      }
+
+      // "próximo jogo do TOG"
+      if(q.includes("proximo") || q.includes("próximo") || q.includes("proxima") || q.includes("próxima")){
+        const team = findTeamIdByName(qRaw.replace(/proximo|próximo|proxima|próxima|jogo|do|da|de/gi," ").trim());
+        if(team){
+          const list = nextMatchesForTeam(team);
+          if(list.length === 0){
+            return `✅ ${esc(TEAMS[team].name)} não tem mais jogos em aberto (ou já decidiu todos).`;
+          }
+          let out = `<b>⏭️ Próximos jogos em aberto — ${esc(TEAMS[team].name)}</b><br>`;
+          list.slice(0,5).forEach(x=>{
+            const opp = (x.a===team) ? x.b : x.a;
+            out += `• ${esc(x.date)} — Grupo ${esc(x.gKey)}: ${esc(TEAMS[team].name)} x ${esc(TEAMS[opp].name)}<br>`;
+          });
+          return out;
+        }
+      }
+
+      // "quem passa no grupo B"
+      if(q.includes("passa") && mGroup){
+        const g = mGroup[1].toUpperCase();
+        const rows = computeGroupTable(g);
+        if(rows.length < 2) return "Grupo vazio.";
+        return `✅ <b>Classificariam agora no Grupo ${esc(g)}:</b><br>1) ${esc(TEAMS[rows[0].teamId].name)}<br>2) ${esc(TEAMS[rows[1].teamId].name)}`;
+      }
+
+      // fallback: tenta identificar time e mostrar posição/tabela do grupo
+      const maybeTeam = findTeamIdByName(qRaw);
+      if(maybeTeam){
+        const groupKey = GROUP_KEYS.find(g=>GROUPS[g].includes(maybeTeam));
+        if(groupKey){
+          const rows = computeGroupTable(groupKey);
+          const pos = rows.findIndex(r=>r.teamId===maybeTeam) + 1;
+          const r = rows.find(x=>x.teamId===maybeTeam);
+          return `
+            <b>📌 ${esc(TEAMS[maybeTeam].name)}</b><br>
+            Grupo: <b>${esc(groupKey)}</b><br>
+            Posição: <b>${pos || "—"}</b><br>
+            PTS: <b>${r?.pts ?? 0}</b> • SG: <b>${r?.sg ?? 0}</b> • GF: <b>${r?.gf ?? 0}</b>
+          `;
+        }
+      }
+
+      return `
+        Não peguei 😅<br>
+        Tenta assim:<br>
+        • “tabela do grupo A”<br>
+        • “jogos 27/02”<br>
+        • “próximo jogo do TOG”<br>
+        • “regras”
+      `;
+    }
+
+    function sendChat(){
+      const msg = chatMsg.value.trim();
+      if(!msg) return;
+      pushBubble(`<b>Você:</b> ${esc(msg)}`, "me");
+      const ans = aiAnswer(msg);
+      pushBubble(`<b>IA:</b> ${ans}`, "bot");
+      chatMsg.value = "";
+      chatMsg.focus();
+    }
+
+    chatSend.addEventListener("click", sendChat);
+    chatMsg.addEventListener("keydown", (e)=>{
+      if(e.key === "Enter") sendChat();
+    });
+
+    btnChatToggle.addEventListener("click", ()=>{
+      chatHidden = !chatHidden;
+      if(chatHidden){
+        chatBody.style.display = "none";
+        document.querySelector(".chatInput").style.display = "none";
+        btnChatToggle.textContent = "Mostrar";
+      }else{
+        chatBody.style.display = "flex";
+        document.querySelector(".chatInput").style.display = "flex";
+        btnChatToggle.textContent = "Ocultar";
+      }
+    });
+
+    // primeira mensagem
+    pushBubble("<b>IA:</b> Oi! Eu sei os grupos, calendário, regras e a tabela. Me pergunta 😉", "bot");
+
+    /* ===============================
+      Start
+    =============================== */
+    // inicializa aba
+    setActiveTab(currentView);
+    render(false);
+  </script>
+</body>
+</html>
